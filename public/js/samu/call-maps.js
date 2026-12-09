@@ -23,7 +23,7 @@ let mapOptions = {
     zoom: 14
 };
 
-let map = new L.map('map' , mapOptions);
+let map = new L.map('map', mapOptions);
 let layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
 map.addLayer(layer);
 
@@ -32,10 +32,10 @@ async function addCallMarkers() {
         const response = await axios.get(urlCalls);
         calls = response.data.calls;
         calls.map((call) => {
-            if(call.latitude != null && call.longitude != null) {
+            if (call.latitude != null && call.longitude != null) {
                 let icon = new L.icon(iconCall);
                 let latLng = [call.latitude, call.longitude];
-                let marker = new L.marker(latLng, {icon: icon});
+                let marker = new L.marker(latLng, { icon: icon });
                 marker.bindTooltip(`ID: ${call.id}`).openTooltip();
                 marker.addTo(map);
             }
@@ -52,20 +52,20 @@ async function addMobileMarkers() {
 
         mobilesInService.map((mobileInService) => {
 
-            if(mobileInService.mobile.last_location != null) {
+            if (mobileInService.mobile.last_location != null) {
 
-                if(mobileInService.last_event != null) {
-                    iconAmbulance.iconUrl = `/images/icons/ambulance-${mobileInService.last_event.color}.png`;
+                if (mobileInService.last_event != null) {
+                    iconAmbulance.iconUrl = `/images/icons/ambulance-${mobileInService.last_event.color.slice(1)}.png`;
                 }
 
-                if(mobileInService.mobile.last_location.latitude != null && mobileInService.mobile.last_location.longitude != null) {
+                if (mobileInService.mobile.last_location.latitude != null && mobileInService.mobile.last_location.longitude != null) {
                     let icon = new L.icon(iconAmbulance);
                     let latLng = [mobileInService.mobile.last_location.latitude, mobileInService.mobile.last_location.longitude];
-                    let marker = new L.marker(latLng, {icon: icon});
+                    let marker = new L.marker(latLng, { icon: icon });
                     mobileMarkers.push(marker);
                     marker.bindTooltip(`${mobileInService.mobile.code} ${mobileInService.mobile.name}`).openTooltip();
                     marker.addTo(map);
-                    console.log(mobileInService.mobile.id,mobileInService.mobile.last_location.latitude, mobileInService.mobile.last_location.longitude)
+                    console.log(mobileInService.mobile.id, mobileInService.mobile.last_location.latitude, mobileInService.mobile.last_location.longitude)
                 }
             }
         });
