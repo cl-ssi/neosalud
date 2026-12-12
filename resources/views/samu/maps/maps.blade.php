@@ -2,19 +2,6 @@
 
 @section('content')
 
-    @section('custom_css')
-        <style>
-            .ambulance-border {
-                border: 2px solid #000;
-                border-radius: 50%;
-                /* Remove this line if you want a square/rectangular box */
-                background-color: #000;
-                box-sizing: border-box;
-                /* Keeps the border inside your defined iconSize */
-            }
-        </style>
-    @endsection
-
     @section('custom_js_head')
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
             integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
@@ -23,6 +10,15 @@
             #map {
                 width: 100%;
                 height: 94vh;
+            }
+
+            .ambulance-border {
+                border: 2px solid #000;
+                border-radius: 50%;
+                /* Remove this line if you want a square/rectangular box */
+                background-color: #000;
+                box-sizing: border-box;
+                /* Keeps the border inside your defined iconSize */
             }
         </style>
     @endsection
