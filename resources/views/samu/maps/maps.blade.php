@@ -13,12 +13,8 @@
             }
 
             .ambulance-border {
-                border: 2px solid #000;
-                border-radius: 50%;
-                /* Remove this line if you want a square/rectangular box */
-                background-color: #000;
-                box-sizing: border-box;
-                /* Keeps the border inside your defined iconSize */
+                filter:
+                    drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
             }
         </style>
     @endsection
