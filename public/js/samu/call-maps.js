@@ -58,6 +58,7 @@ async function addMobileMarkers() {
                     color = (mobileInService.last_event.color).slice(1);
                     console.log(JSON.stringify(mobileInService.last_event.color));
                     iconAmbulance.iconUrl = `/images/icons/ambulance-${color}.png`;
+                    iconAmbulance.className = 'ambulance-border';
                 }
 
                 if (mobileInService.mobile.last_location.latitude != null && mobileInService.mobile.last_location.longitude != null) {
