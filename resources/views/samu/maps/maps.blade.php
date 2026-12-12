@@ -12,11 +12,6 @@
                 box-sizing: border-box;
                 /* Keeps the border inside your defined iconSize */
             }
-
-            #map {
-                width: 100%;
-                height: 94vh;
-            }
         </style>
     @endsection
 
@@ -24,6 +19,12 @@
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
             integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
             crossorigin="" />
+        <style>
+            #map {
+                width: 100%;
+                height: 94vh;
+            }
+        </style>
     @endsection
 
     <h4><i class="fas fa-ambulance"></i> SAMU </h4>
