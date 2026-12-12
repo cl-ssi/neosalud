@@ -5,10 +5,10 @@
     @section('custom_css')
         <style>
             .ambulance-border {
-                border: 2px solid #dc2626;
+                border: 2px solid #000;
                 border-radius: 50%;
                 /* Remove this line if you want a square/rectangular box */
-                background-color: #ffffff;
+                background-color: #000;
                 box-sizing: border-box;
                 /* Keeps the border inside your defined iconSize */
             }
