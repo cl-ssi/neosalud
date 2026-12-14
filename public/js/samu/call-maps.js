@@ -25,7 +25,7 @@ let mapOptions = {
 
 const L = window.L;
 let map = new L.map('map', mapOptions);
-let layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+let layer = new L.TileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
 map.addLayer(layer);
 
 async function addCallMarkers() {
