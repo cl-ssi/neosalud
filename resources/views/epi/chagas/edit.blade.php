@@ -70,14 +70,14 @@
                 <label for="for_fathers_family">Apellido Paterno *</label>
                 <input type="text" class="form-control" id="for_fathers_family" name="fathers_family"
                     style="text-transform: uppercase;" autocomplete="off"
-                    value="{{ $suspectCase->patient->actualOfficialHumanName->fathers_family }}" readonly>
+                    value="{{ $suspectCase->patient->actualOfficialHumanName->fathers_family ?? '' }}" readonly>
             </fieldset>
 
             <fieldset class="form-group col-6 col-md-4">
                 <label for="for_mothers_family">Apellido Materno</label>
                 <input type="text" class="form-control" id="for_mothers_family" name="mothers_family" autocomplete="off"
                     style="text-transform: uppercase;"
-                    value="{{ $suspectCase->patient->actualOfficialHumanName->mothers_family }}" readonly>
+                    value="{{ $suspectCase->patient->actualOfficialHumanName->mothers_family ?? ''  }}" readonly>
             </fieldset>
         </div>
 
@@ -88,7 +88,7 @@
             <div class="form-group col-6 col-md-3">
                 <label for="for_sample_at">Fecha Muestra</label>
                 <input type="datetime-local" class="form-control" id="for_sample_at" name="sample_at"
-                    value="{{ $suspectCase->sample_at->format('Y-m-d\TH:i:s') }}" required readonly>
+                    value="{{ $suspectCase->sample_at->format('Y-m-d\TH:i:s') ?? ''  }}" required readonly>
             </div>
 
             <div class="form-group col-12 col-md-4">
